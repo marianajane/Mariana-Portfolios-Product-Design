@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariana Muñoz — Product Designer</title>
+<meta name="description" content="Product & Visual Designer con 7+ años de experiencia en retail, branding y sistemas de producto. Portafolio: Ecolink, Bait, Bruja Verde, Customer Knowledge Platform y Funeraria Anubis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mariana Muñoz — Product Designer">
+<meta property="og:description" content="Product & Visual Designer con 7+ años de experiencia en retail, branding y sistemas de producto.">
+<meta property="og:image" content="images/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22Georgia,serif%22>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --paper:#FFFFFF;
+    --rule:#DEDEDE;
+    --mute:#767676;
+    --faint:#F6F6F4;
+    --accent:#7700FF;
+    --accent-faint:rgba(119,0,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .serif{font-family:'Fraunces',serif;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 40px;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .brand{
+    font-family:'Fraunces',serif; font-weight:450; font-size:16px; letter-spacing:0.01em;
+    text-decoration:none; cursor:pointer;
+  }
+  nav .links{display:flex; align-items:center; gap:26px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; flex-wrap:wrap; justify-content:flex-end;}
+  nav .links a{text-decoration:none; color:var(--mute); cursor:pointer; transition:color .2s;}
+  nav .links a:hover{color:var(--ink);}
+  nav .links .nav-sep{width:1px; height:12px; background:var(--rule);}
+  nav .links .cv-link{color:var(--accent); border-bottom:1px solid var(--accent); padding-bottom:1px;}
+  nav .links a:focus-visible, .index-row:focus-visible, .back-link:focus-visible, .next-link:focus-visible{
+    outline:2px solid var(--ink); outline-offset:3px;
+  }
+
+  main{padding-top:88px;}
+
+  /* ---------- HOME ---------- */
+  #home{max-width:980px; margin:0 auto; padding:0 40px 120px;}
+  .hero{padding:64px 0 72px; border-bottom:1px solid var(--rule);}
+  .hero .eyebrow{font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute); margin-bottom:22px;}
+  .hero h1{
+    font-family:'Fraunces',serif; font-weight:450; font-style:italic;
+    font-size:clamp(34px,5vw,54px); line-height:1.12; margin:0 0 26px; max-width:14ch;
+  }
+  .hero p{font-size:16px; line-height:1.6; color:#2b2b2b; max-width:56ch; margin:0;}
+  .hero .meta{margin-top:30px; font-size:13px; color:var(--mute); display:flex; gap:22px; flex-wrap:wrap;}
+  .hero .meta span{border-left:1px solid var(--rule); padding-left:22px;}
+  .hero .meta span:first-child{border-left:none; padding-left:0;}
+
+  .index-label{
+    padding:44px 0 8px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute);
+  }
+
+  /* ---------- CÓMO TRABAJO ---------- */
+  .approach{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px;
+    padding:48px 0 52px; border-bottom:1px solid var(--rule);
+  }
+  .approach-label{font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute); margin-bottom:22px;}
+  .tool-groups{display:grid; grid-template-columns:1fr 1fr; gap:26px 24px;}
+  .tool-groups .tg-name{font-size:12px; color:var(--mute); margin-bottom:6px;}
+  .tool-groups .tg-list{font-size:14px; line-height:1.55;}
+  .approach-text{font-size:14.5px; line-height:1.7; color:#1a1a1a; margin:0;}
+  .approach-text + .approach-text{margin-top:14px;}
+
+  .index-row{
+    display:grid;
+    grid-template-columns:56px 128px 1fr 190px 28px;
+    align-items:center;
+    gap:24px;
+    padding:26px 0;
+    border-bottom:1px solid var(--rule);
+    text-decoration:none;
+    color:var(--ink);
+    cursor:pointer;
+    background:none; border-left:none; border-right:none; border-top:none;
+    width:100%; text-align:left; font-family:inherit;
+    transition:border-color .25s;
+  }
+  .index-row:hover{border-color:var(--accent);}
+  .index-row .num{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+    font-size:26px; color:var(--mute); transition:color .25s;
+  }
+  .index-thumb{
+    width:128px; height:88px; background:var(--faint);
+    overflow:hidden; position:relative; flex-shrink:0;
+  }
+  .index-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .index-thumb.empty::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(119,0,255,0.28) 50%, transparent calc(50% + 0.5px));
+  }
+  .index-thumb.empty::after{
+    content:"imagen";
+    position:absolute; left:8px; bottom:7px;
+    font-size:9.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--mute);
+  }
+  .index-row:hover .index-thumb{outline:1px solid var(--ink); outline-offset:-1px;}
+  .index-row .title-wrap{overflow:hidden;}
+  .index-row .title{
+    font-family:'Fraunces',serif; font-weight:450; font-size:24px; margin:0 0 6px;
+    transition:transform .3s ease;
+  }
+  .index-row .thesis{font-size:13.5px; color:var(--mute); max-width:52ch; line-height:1.45;}
+  .index-row .tags{font-size:12px; color:var(--mute); text-align:right; line-height:1.5;}
+  .index-row .arrow{font-size:20px; text-align:right; transition:transform .25s ease, color .25s ease;}
+  .index-row:hover .num{color:var(--accent);}
+  .index-row:hover .title{transform:translateX(6px);}
+  .index-row:hover .arrow{transform:translateX(4px); color:var(--accent);}
+
+  .home-footer{
+    scroll-margin-top:90px;
+    padding-top:70px; margin-top:20px;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .home-footer .note{font-size:13px; color:var(--mute); max-width:44ch; line-height:1.6;}
+  .home-footer .contact{font-size:14px; text-align:right;}
+  .home-footer .contact a{text-decoration:none; border-bottom:1px solid var(--rule);}
+  .home-footer .contact a:hover{border-color:var(--ink);}
+
+  /* ---------- MÁS PROYECTOS ---------- */
+  #more{scroll-margin-top:90px;}
+  .more-intro{font-size:14px; color:var(--mute); max-width:56ch; line-height:1.6; margin:0 0 36px;}
+
+  .more-item{
+    border-bottom:1px solid var(--rule);
+  }
+  .more-item summary{
+    display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+    padding:24px 0; cursor:pointer; list-style:none;
+  }
+  .more-item summary::-webkit-details-marker{display:none;}
+  .more-item summary .st{
+    font-family:'Fraunces',serif; font-size:19px; flex:1;
+  }
+  .more-item summary .st .sub{
+    display:block; font-family:'Inter',sans-serif; font-size:12.5px; color:var(--mute); margin-top:5px; font-weight:400;
+  }
+  .more-item summary .toggle{
+    font-size:20px; color:var(--mute); flex-shrink:0; transition:transform .25s;
+    width:20px; text-align:center;
+  }
+  .more-item[open] summary .toggle{transform:rotate(45deg);}
+  .more-item .more-body{
+    padding:0 0 28px; max-width:64ch;
+  }
+  .more-item .more-body p{font-size:14.5px; line-height:1.65; color:#2b2b2b; margin:0 0 12px;}
+  .more-item .more-body p:last-child{margin-bottom:0;}
+
+  .more-thumb{
+    width:100%; max-width:520px; height:220px; background:var(--faint);
+    overflow:hidden; position:relative; margin-top:20px;
+  }
+  .more-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .more-thumb.empty::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(119,0,255,0.28) 50%, transparent calc(50% + 0.5px));
+  }
+  .more-thumb.empty::after{
+    content:"imagen"; position:absolute; left:10px; bottom:9px;
+    font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--mute);
+  }
+
+  .other-label{
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute);
+    margin:56px 0 4px;
+  }
+  .piece-item summary{
+    padding:20px 0;
+  }
+  .piece-item summary .st{font-size:16px;}
+  .piece-item summary .st .sub{font-size:12px;}
+  .piece-item .more-body{max-width:none;}
+  .piece-visual{
+    display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap;
+  }
+  .piece-thumb{
+    width:220px; height:150px; background:var(--faint);
+    overflow:hidden; position:relative; flex-shrink:0;
+  }
+  .piece-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .piece-thumb.empty::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(119,0,255,0.28) 50%, transparent calc(50% + 0.5px));
+  }
+  .piece-thumb.empty::after{
+    content:"imagen"; position:absolute; left:10px; bottom:9px;
+    font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--mute);
+  }
+  .piece-visual .piece-text{flex:1; min-width:220px;}
+  .piece-visual .piece-text p{font-size:14px; line-height:1.65; color:#2b2b2b; margin:0;}
+
+  /* ---------- CASE STUDY ---------- */
+  .case{max-width:760px; margin:0 auto; padding:0 40px 140px; display:none;}
+  .case.active{display:block;}
+  #home.hidden{display:none;}
+
+  .back-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--mute);
+    text-decoration:none; margin:44px 0 40px; cursor:pointer; background:none; border:none; padding:0; font-family:inherit;
+  }
+  .back-link:hover{color:var(--accent);}
+
+  .case-eyebrow{font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute); margin-bottom:18px;}
+  .case h1{
+    font-family:'Fraunces',serif; font-weight:450; font-size:clamp(32px,5vw,46px); line-height:1.1; margin:0 0 20px;
+  }
+  .case .thesis{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:19px; line-height:1.5;
+    color:var(--accent); max-width:44ch; margin:0 0 40px; padding-bottom:40px; border-bottom:1px solid var(--rule);
+  }
+
+  .meta-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    padding-bottom:44px; margin-bottom:44px; border-bottom:1px solid var(--rule);
+  }
+  .meta-grid div .k{font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--mute); margin-bottom:8px;}
+  .meta-grid div .v{font-size:14px; line-height:1.5;}
+
+  .case-hero-img{
+    width:100%; height:340px; background:var(--faint);
+    overflow:hidden; position:relative; margin-bottom:48px;
+  }
+  .case-hero-img img{width:100%; height:100%; object-fit:cover; display:block;}
+  .case-hero-img.empty::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(119,0,255,0.28) 50%, transparent calc(50% + 0.5px));
+  }
+  .case-hero-img.empty::after{
+    content:"imagen del proyecto";
+    position:absolute; left:14px; bottom:12px;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--mute);
+  }
+
+  .doc-card{
+    max-width:340px; border:1px solid var(--rule); padding:10px;
+    margin:20px 0 4px;
+  }
+  .doc-card img{width:100%; height:auto; display:block;}
+  .doc-caption{font-size:12px; color:var(--mute); margin-top:10px;}
+
+  .case section{margin-bottom:48px;}
+  .case h2{
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mute);
+    margin:0 0 18px; padding-bottom:12px; border-bottom:1px solid var(--rule);
+  }
+  .case p{font-size:16px; line-height:1.7; color:#1a1a1a; margin:0 0 16px;}
+  .case ul{margin:0; padding:0; list-style:none;}
+  .case ul li{
+    font-size:16px; line-height:1.7; color:#1a1a1a; padding:18px 0; border-bottom:1px solid var(--rule);
+  }
+  .case ul li:first-child{padding-top:0;}
+  .case ul li b{font-weight:600;}
+  .case .result-list li{padding-left:26px; position:relative;}
+  .case .result-list li::before{content:"—"; position:absolute; left:0; color:var(--mute);}
+
+  .learning-block{
+    background:var(--accent-faint); padding:32px 34px; border-left:2px solid var(--accent);
+  }
+  .learning-block p{margin:0; font-size:16px; line-height:1.7;}
+
+  .case-nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:44px; margin-top:20px; border-top:1px solid var(--rule);
+  }
+  .next-link{
+    text-decoration:none; color:var(--ink); text-align:right; cursor:pointer;
+    background:none; border:none; font-family:inherit; padding:0;
+  }
+  .next-link .k{font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--mute); display:block; margin-bottom:6px;}
+  .next-link .title{font-family:'Fraunces',serif; font-size:20px; transition:transform .25s;}
+  .next-link:hover .title{transform:translateX(4px); color:var(--accent);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:760px){
+    nav{padding:16px 22px; flex-wrap:wrap; gap:10px;}
+    nav .links{gap:14px; font-size:11px; justify-content:flex-start;}
+    #home{padding:0 22px 90px;}
+    .case{padding:0 22px 100px;}
+    .index-row{grid-template-columns:28px 68px 1fr 20px; gap:14px; row-gap:8px;}
+    .index-row .tags{display:none;}
+    .index-row .num{font-size:18px;}
+    .index-thumb{width:68px; height:52px;}
+    .index-row .title{font-size:18px; margin-bottom:4px;}
+    .index-row .thesis{font-size:12.5px;}
+    .meta-grid{grid-template-columns:1fr 1fr; row-gap:20px;}
+    .approach{grid-template-columns:1fr; gap:36px; padding:36px 0;}
+    .tool-groups{grid-template-columns:1fr 1fr; gap:20px;}
+    .more-item summary{gap:12px;}
+    .more-item summary .st{font-size:17px;}
+    .piece-item summary .st{font-size:15px;}
+    .piece-visual{gap:16px;}
+    .piece-thumb{width:100%; height:180px;}
+    .piece-visual .piece-text{min-width:0;}
+    .hero .meta{gap:14px;}
+    .hero .meta span{border-left:none; padding-left:0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" onclick="goHome()">Mariana Muñoz</a>
+  <div class="links">
+    <a onclick="goHome()">Índice</a>
+    <a onclick="scrollToMore()">Más proyectos</a>
+    <span class="nav-sep"></span>
+    <a href="https://www.linkedin.com/in/mariana-mu%C3%B1oz-santos-7aa7821a3" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="site-assets/cv-mariana-munoz.pdf" download class="cv-link">Descargar CV</a>
+    <span class="nav-sep"></span>
+    <a onclick="scrollToContact()">Contacto</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <div id="home">
+    <section class="hero">
+      <div class="eyebrow">Product Designer · Visual &amp; Service Design</div>
+      <h1 class="serif">De la marca a la interfaz — con criterio de negocio en cada decisión.</h1>
+      <p>Diseño productos y sistemas de marca para retail, y encuentro problemas de experiencia incluso donde nadie los está buscando. Cinco proyectos, elegidos por lo que cada uno demuestra — no por lo bonitos que se ven.</p>
+      <div class="meta">
+        <span>Ciudad de México</span>
+        <span>7+ años de experiencia</span>
+        <span>mariana.musm@gmail.com</span>
+      </div>
+    </section>
+
+    <section class="approach">
+      <div>
+        <div class="approach-label">Herramientas</div>
+        <div class="tool-groups">
+          <div>
+            <div class="tg-name">PRODUCTO &amp; UI</div>
+            <div class="tg-list">Figma, Adobe XD, Sketch, Maze, Hotjar</div>
+          </div>
+          <div>
+            <div class="tg-name">VISUAL &amp; MARCA</div>
+            <div class="tg-list">Illustrator, Photoshop, After Effects, Premiere, Canva</div>
+          </div>
+          <div>
+            <div class="tg-name">DATA &amp; 3D</div>
+            <div class="tg-list">Power BI / Tableau, Rawgraphs, Blender, Maya</div>
+          </div>
+          <div>
+            <div class="tg-name">DESARROLLO</div>
+            <div class="tg-list">Angular, Ionic, Visual Studio Code</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="approach-label">Estrategia con IA</div>
+        <p class="approach-text">Integro la IA (Gemini, ChatGPT, VEO, Flora) como asistente creativo para acelerar research y prototipado — nunca como reemplazo del criterio de diseño.</p>
+        <p class="approach-text">Estructuro cada prompt con el framework RICO (Role, Instructions, Context, Output), y mantengo control humano y ético sobre cada decisión final: la IA acelera el proceso, pero las decisiones siguen siendo mías.</p>
+      </div>
+    </section>
+
+    <div class="index-label">Proyectos — en orden de lo que más dice de cómo pienso</div>
+
+    <button class="index-row" onclick="openCase('ecolink')">
+      <span class="num">01</span>
+      <div class="index-thumb empty"><img src="images/ecolink.jpg" alt="Ecolink" onerror="this.style.display='none'"></div>
+      <span class="title-wrap">
+        <div class="title serif">Ecolink</div>
+        <div class="thesis">Rediseñé un flujo de venta para eliminar intermediarios — con ahorro recurrente medible por transacción, usando IA como copiloto del proceso.</div>
+      </span>
+      <span class="tags">Product Design · UX<br>Axity, 2025</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <button class="index-row" onclick="openCase('bait')">
+      <span class="num">02</span>
+      <div class="index-thumb empty"><img src="images/bait.jpg" alt="Bait" onerror="this.style.display='none'"></div>
+      <span class="title-wrap">
+        <div class="title serif">Bait</div>
+        <div class="thesis">Construí una marca desde cero y la llevé hasta el pixel del producto — y volví a optimizarla años después, en un rol distinto.</div>
+      </span>
+      <span class="tags">Brand · Product<br>Walmart, 2019–2025</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <button class="index-row" onclick="openCase('brujaverde')">
+      <span class="num">03</span>
+      <div class="index-thumb empty"><img src="images/brujaverde.jpg" alt="Bruja Verde" onerror="this.style.display='none'"></div>
+      <span class="title-wrap">
+        <div class="title serif">Bruja Verde</div>
+        <div class="thesis">Estrategia y sistema de marca para mi propio negocio — auditoría, competencia y atributos antes de diseñar un solo logotipo.</div>
+      </span>
+      <span class="tags">Brand Strategy<br>Negocio propio, activo</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <button class="index-row" onclick="openCase('customerknowledge')">
+      <span class="num">04</span>
+      <div class="index-thumb empty"><img src="images/customerknowledge.jpg" alt="Customer Knowledge Platform" onerror="this.style.display='none'"></div>
+      <span class="title-wrap">
+        <div class="title serif">Customer Knowledge Platform</div>
+        <div class="thesis">Convertí datos de cliente dispersos en una plataforma central — validando la arquitectura de información con quienes la usan, antes de diseñar la interfaz.</div>
+      </span>
+      <span class="tags">Data Viz · IA<br>Walmart, 2024–2025</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <button class="index-row" onclick="openCase('anubis')">
+      <span class="num">05</span>
+      <div class="index-thumb"><img src="images/anubis.jpg" alt="Funeraria Anubis" onerror="this.style.display='none'"></div>
+      <span class="title-wrap">
+        <div class="title serif">Funeraria Anubis</div>
+        <div class="thesis">Detecté un problema de experiencia sin que nadie me lo pidiera, en un sector sin nada de diseño — y lo resolví con un documento, no con una app.</div>
+      </span>
+      <span class="tags">CX · Diseño de servicios<br>Proyecto autodirigido</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <div id="more">
+      <div class="index-label" style="margin-top:12px;">Más proyectos</div>
+      <p class="more-intro">Trabajo que no llegó al top 5, pero que sigue siendo evidencia de rango — desde un ejercicio end-to-end de portafolio hasta piezas puntuales de sistema, research y branding.</p>
+
+      <details class="more-item">
+        <summary>
+          <span class="st serif">Blissify<span class="sub">Diseño de producto end-to-end · proyecto de portafolio</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <p><b>Contexto:</b> proyecto de portafolio con visión 100% end-to-end — diseñar una solución de acompañamiento en salud mental para jóvenes adultos en Perú, un mercado con alta brecha de acceso a psicólogos.</p>
+          <p><b>Proceso:</b> construí una persona a partir de research de comportamiento, mapeé un journey emocional de 6 etapas, diseñé el Business Model Canvas completo y prototipé la UI — cada pantalla tenía que sostener alguna vía de ingreso del modelo de negocio.</p>
+          <p><b>Resultado:</b> el artefacto en sí — un caso que demuestra el ciclo completo research → negocio → UX → UI, poco común en portafolios de diseño visual puro.</p>
+          <div class="more-thumb empty"><img src="images/more-blissify.jpg" alt="Blissify" onerror="this.style.display='none'"></div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary>
+          <span class="st serif">ÚneteWM<span class="sub">De digitalizar un proceso a construir una capacidad de negocio</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <p><b>Contexto:</b> como Front End Developer (2017–2019) contribuí a la plataforma de reclutamiento omnicanal de Walmart México, bajo Scrum con equipo multidisciplinario.</p>
+          <p><b>Lo que más se transformó fue la métrica que perseguíamos, no la tecnología:</b> de "usuarios de la app" (digitalizar) a "tiempo de contratación y vacantes cubiertas" (automatizar) a "retención" (calidad de la contratación) — un producto que maduró de app a plataforma a capacidad de negocio.</p>
+          <p><b>El problema real:</b> no estábamos construyendo una app, estábamos aumentando la capacidad operativa de Recursos Humanos sin contratar más reclutadoras.</p>
+          <div class="more-thumb empty"><img src="images/more-unetewm.jpg" alt="ÚneteWM" onerror="this.style.display='none'"></div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary>
+          <span class="st serif">Mi Vale Walmart<span class="sub">Design Sprint en hackatón interno</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <p><b>Contexto:</b> ejercicio de Design Sprint dentro de un hackatón interno de Walmart — proponer en tiempo limitado una solución de gestión del vale electrónico de despensa para asociados, hoy resuelta de forma lenta a través de una herramienta de Intranet.</p>
+          <p><b>Decisión clave:</b> dado el tiempo límite, prioricé solo las acciones de mayor frecuencia (consultar saldo, ver movimientos, reportar robo/extravío) en vez de replicar toda la jerarquía de la Intranet original — una decisión de alcance típica de sprint.</p>
+          <p><b>Aprendizaje:</b> un Design Sprint obliga a decidir qué no vas a resolver desde el minuto uno — buena práctica de priorización agresiva que aplico incluso con más tiempo disponible.</p>
+          <div class="more-thumb empty"><img src="images/more-mivale.jpg" alt="Mi Vale Walmart" onerror="this.style.display='none'"></div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary>
+          <span class="st serif">WM Ecosystem<span class="sub">Exploración conceptual de arquitectura de marca · no oficial</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <p><b>Contexto:</b> ejercicio conceptual y no oficial para un equipo interno de Walmart, con el objetivo de mostrar una metodología de diseño sistémico basada en storytelling visual y evolución morfológica.</p>
+          <p><b>Proceso:</b> usé la biología celular como metáfora para representar el crecimiento e integración de distintas áreas de negocio (Startup Factory, Ecosystem Platform, Nuevos Negocios, Partnerships), en una narrativa evolutiva de 6 etapas hasta llegar a "The Unit" — la forma sólida y reconocible del Walmart Spark.</p>
+          <p><b>Resultado:</b> proyecto conceptual, no implementado; su valor está en demostrar pensamiento de diseño estratégico y de sistemas aplicado a arquitectura de marca.</p>
+          <div class="more-thumb empty"><img src="images/more-wmecosystem.jpg" alt="WM Ecosystem" onerror="this.style.display='none'"></div>
+        </div>
+      </details>
+
+      <div class="other-label">Piezas puntuales</div>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Clapp — Design System Walmart<span class="sub">Iconografía y foundations para escalar la consistencia visual interna.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-clapp.jpg" alt="Clapp Design System" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Contribuí a la iconografía y foundations del sistema de diseño interno de Walmart México, inspirada en el Brand Center de EU y adaptada al contexto local, para que cientos de pantallas internas hablaran el mismo idioma visual.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Análisis heurístico — Medimart<span class="sub">Evaluación de usabilidad de empaque físico junto al equipo de Nuestras Marcas.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-medimart.jpg" alt="Análisis heurístico Medimart" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Evalué la usabilidad del empaque físico de una marca farmacéutica propia de Walmart, cruzando hallazgos cualitativos de campo con recomendaciones de rediseño.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Protocolos de servicio (NPS)<span class="sub">Estandarización de capacitaciones de asociados en piso de tienda.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-nps.jpg" alt="Protocolos de servicio NPS" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Creé protocolos de servicio estandarizados para reforzar las capacitaciones de asociados en la operación de tiendas (Perecederos), priorizando las palancas clave de NPS.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Research streaming — Axity<span class="sub">Segmentación por NSE para una oportunidad de producto de entretenimiento.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-streaming.jpg" alt="Research streaming" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Investigué plataformas de video en streaming segmentando por Nivel Socioeconómico para identificar una oportunidad de producto de entretenimiento para clientes Walmart/Bodega Aurrera.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Visualización de piso de venta<span class="sub">Conceptos de exhibición a partir de hallazgos de categorías de compra.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-retail.jpg" alt="Visualización de piso de venta" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Traduje hallazgos de categorías de compra en conceptos visuales de exhibición para tienda, con foco en storytelling de producto.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item piece-item">
+        <summary>
+          <span class="st serif">Branding — creación de logos<span class="sub">Exploraciones de identidad para marcas independientes.</span></span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="more-body">
+          <div class="piece-visual">
+            <div class="piece-thumb empty"><img src="images/piece-logos.jpg" alt="Branding creación de logos" onerror="this.style.display='none'"></div>
+            <div class="piece-text"><p>Exploraciones de identidad para marcas independientes (Cross F4, Plastic Free Store, Shark Bus, Espouky, ringo) — del concepto al sistema de marca aplicado.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="home-footer" id="contact">
+      <div class="note">Este es un recorte curado. Hay más trabajo — sistemas de diseño, branding independiente, research — disponible si quieres verlo.</div>
+      <div class="contact"><a href="mailto:mariana.musm@gmail.com">mariana.musm@gmail.com</a><br><a href="https://www.behance.net/mariana_jane" target="_blank" rel="noopener">behance.net/mariana_jane</a><br><a href="https://github.com/marianajane" target="_blank" rel="noopener">github.com/marianajane</a></div>
+    </div>
+  </div>
+
+  <!-- ============ CASE: ANUBIS ============ -->
+  <article class="case" id="case-anubis">
+    <button class="back-link" onclick="goHome()">← Índice</button>
+    <div class="case-eyebrow">05 — CX · Diseño de servicios</div>
+    <h1 class="serif">Funeraria Anubis</h1>
+    <p class="thesis serif">Encontrar un problema de experiencia donde nadie estaba buscando uno — y resolverlo con la intervención más barata posible.</p>
+
+    <div class="meta-grid">
+      <div><div class="k">Rol</div><div class="v">Detección del problema + diseño de la solución</div></div>
+      <div><div class="k">Contexto</div><div class="v">Práctica profesional, iniciativa personal</div></div>
+      <div><div class="k">Entregable</div><div class="v">Journey map + Orden de Trabajo</div></div>
+    </div>
+
+    <div class="case-hero-img"><img src="images/hero-anubis.jpg" alt="Blueprint de servicio — Funeraria Anubis" onerror="this.style.display='none'"></div>
+
+    <section>
+      <h2>Contexto</h2>
+      <p>Por interés personal tomé un curso de embalsamamiento y realicé mis prácticas en una embalsamadora real. No entré buscando un proyecto de portafolio — entré a aprender un oficio. Pero al estar dentro del proceso operativo detecté un problema de experiencia real y recurrente: las familias que recibían a sus seres queridos después del embalsamamiento a veces encontraban el trabajo mal hecho, recibían el cuerpo sin las prendas o pertenencias que habían entregado, o el procedimiento no había sido el acordado — y no existía ningún registro que documentara qué se había solicitado, qué se había hecho, ni qué pertenencias se habían recibido.</p>
+      <p>Eso generaba fricción y frustración adicional sobre familias que ya estaban atravesando el momento más doloroso posible.</p>
+    </section>
+
+    <section>
+      <h2>Proceso y decisiones clave</h2>
+      <ul>
+        <li><b>Primero entendí el proceso completo, no solo mi segmento.</b> Antes de proponer cualquier solución, construí un journey map end-to-end de las etapas que sigue una funeraria ante el deceso de una persona — desde el deceso hasta la entrega de cenizas, con sus actores en cada etapa. Esto me permitió confirmar que el dolor que había observado era un problema aislado del segmento de embalsamamiento, no de todo el servicio.</li>
+        <li><b>Prioricé el segmento con mayor fricción emocional.</b> Embalsamamiento es el momento de mayor carga para la familia — es la última vez que van a ver el cuerpo antes de despedirse. Un error ahí no es un inconveniente operativo, es un daño irreversible a la experiencia de duelo.</li>
+        <li><b>Diseñé la solución más barata que resolvía el problema real: un documento, no una app.</b> El punto de dolor no era tecnológico, era de trazabilidad y comunicación. La Orden de Trabajo incluye identificación del cuerpo, procedencia, verificación de certificado de defunción, tipo de trabajo a realizar, observaciones del estado del cuerpo, inventario explícito de pertenencias y una sección de entrega/recibe con firma de ambas partes.</li>
+        <li><b>Diseñé para que el problema no se repitiera, no para documentarlo después.</b> El inventario de pertenencias y la firma de recibido convierten una transacción informal en una cadena de custodia verificable — ambas partes confirman por escrito en el momento de la entrega, no después de la disputa.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <p>Documento de Orden de Trabajo diseñado y propuesto como herramienta de control de calidad y trazabilidad para el segmento de embalsamamiento — una intervención de bajo costo, fácil de adoptar de inmediato por el negocio.</p>
+      <div class="doc-card">
+        <img src="images/anubis-orden-trabajo.jpg" alt="Documento de Orden de Trabajo — Funerales y Embalsamadora Anubis" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div class="doc-caption">Orden de Trabajo #10104 — el documento diseñado para esta intervención.</div>
+    </section>
+
+    <section>
+      <h2>Aprendizaje</h2>
+      <div class="learning-block">
+        <p>Este proyecto es la prueba más clara de que puedo hacer CX y diseño de servicios sin que nadie me lo encargue: entré a aprender un oficio, no a "hacer un case study", y aun así apliqué el mismo criterio que uso en producto — mapear el proceso completo antes de proponer nada, y priorizar la intervención más simple que resuelve el problema real. La solución no fue una pantalla; fue un documento con firma. A veces esa es la solución correcta.</p>
+      </div>
+    </section>
+
+    <div class="case-nav">
+      <button class="back-link" style="margin:0;" onclick="goHome()">← Índice</button>
+      <button class="next-link" onclick="openCase('ecolink')">
+        <span class="k">Volver a empezar</span>
+        <span class="title serif">Ecolink →</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- ============ CASE: ECOLINK ============ -->
+  <article class="case" id="case-ecolink">
+    <button class="back-link" onclick="goHome()">← Índice</button>
+    <div class="case-eyebrow">01 — Product Design · UX</div>
+    <h1 class="serif">Ecolink</h1>
+    <p class="thesis serif">Diseñar un flujo más simple y ahorrar dinero en cada transacción, con IA como copiloto — no como reemplazo.</p>
+
+    <div class="meta-grid">
+      <div><div class="k">Rol</div><div class="v">Diseño UX/UI, líder de proyecto</div></div>
+      <div><div class="k">Cliente</div><div class="v">Walmart, vía Axity (2025)</div></div>
+      <div><div class="k">Resultado</div><div class="v">$3.00 MXN de ahorro / membresía</div></div>
+    </div>
+
+    <div class="case-hero-img empty"><img src="images/hero-ecolink.jpg" alt="ecolink" onerror="this.style.display='none'"></div>
+
+    <section>
+      <h2>Contexto</h2>
+      <p>Walmart vendía Membresías a través de intermediarios, lo que generaba costo adicional por transacción y tiempos de espera para activar el beneficio — fricción tanto para el cliente como para el personal en tienda. Como consultora senior en Axity, lideré el diseño de Ecolink, un desarrollo in-house para vender membresías directamente, sin intermediarios.</p>
+    </section>
+
+    <section>
+      <h2>Proceso y decisiones clave</h2>
+      <ul>
+        <li><b>Eliminar al intermediario sin perder confianza.</b> El reto no era solo técnico, era de percepción — el cliente necesitaba sentir que activar su membresía directo con Walmart era igual de confiable. Diseñé el flujo para que la activación fuera instantánea y visible en el momento, eliminando la espera que antes generaba dudas.</li>
+        <li><b>IA como asistente, no como autopiloto.</b> Apliqué el framework RICO (Role, Instructions, Context, Output) con Gemini y ChatGPT para acelerar prototipado y research, manteniendo control humano y ético sobre las decisiones finales de diseño.</li>
+        <li><b>Chatbot Bait.</b> Rediseñé el flujo conversacional priorizando resolver en el primer contacto, no solo automatizar respuestas — la diferencia entre un bot que "contesta" y uno que "resuelve".</li>
+        <li><b>Research antes que feature.</b> Investigué plataformas de streaming segmentando por Nivel Socioeconómico para entender qué necesidad de entretenimiento resolver antes de proponer una solución de producto.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <ul class="result-list">
+        <li>Ahorro recurrente de <b>$3.00 MXN por membresía</b> al eliminar al intermediario.</li>
+        <li><b>Activación instantánea</b>, eliminando tiempos de espera para clientes y personal de tienda.</li>
+        <li>Mejora en KPIs clave del Chatbot Bait: Tasa de Resolución en el Primer Contacto, CSAT y reducción de la Tasa de Abandono.</li>
+        <li>El research de streaming se tradujo en una propuesta de blisters de oferta de entretenimiento, validada con el equipo de Marketing.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Aprendizaje</h2>
+      <div class="learning-block">
+        <p>Este proyecto me enseñó a medir mi trabajo en el mismo lenguaje que el negocio — pesos y tiempo, no solo satisfacción de usuario. También a usar IA con una postura clara: acelera el proceso, pero las decisiones de diseño siguen siendo mías.</p>
+      </div>
+    </section>
+
+    <div class="case-nav">
+      <button class="back-link" style="margin:0;" onclick="goHome()">← Índice</button>
+      <button class="next-link" onclick="openCase('bait')">
+        <span class="k">Siguiente</span>
+        <span class="title serif">Bait →</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- ============ CASE: BAIT ============ -->
+  <article class="case" id="case-bait">
+    <button class="back-link" onclick="goHome()">← Índice</button>
+    <div class="case-eyebrow">02 — Brand · Product</div>
+    <h1 class="serif">Bait</h1>
+    <p class="thesis serif">Cómo construí una marca desde cero y la llevé hasta el pixel del producto — y seguí evolucionándola años después.</p>
+
+    <div class="meta-grid">
+      <div><div class="k">Rol</div><div class="v">Visual Designer → Consultora UX</div></div>
+      <div><div class="k">Cliente</div><div class="v">Grupo Walmart</div></div>
+      <div><div class="k">Periodo</div><div class="v">2019–2023 · capítulo 2025</div></div>
+    </div>
+
+    <div class="case-hero-img empty"><img src="images/hero-bait.jpg" alt="bait" onerror="this.style.display='none'"></div>
+
+    <section>
+      <h2>Contexto</h2>
+      <p>Grupo Walmart necesitaba lanzar su propio operador móvil virtual en México para competir en telefonía e internet de prepago, apalancando su red de tiendas como puntos de distribución. No existía marca, ni producto digital: había que construir ambos en paralelo y asegurar que hablaran el mismo idioma.</p>
+      <p>Fui la única persona de diseño involucrada en las dos capas del proyecto durante 3 años: la construcción de marca desde el día uno y el UX/UI de las plataformas web y app. Años después, ya como consultora, volví al ecosistema Bait para rediseñar el flujo de su Chatbot.</p>
+    </section>
+
+    <section>
+      <h2>Proceso y decisiones clave</h2>
+      <ul>
+        <li><b>Marca validada con clientes, no solo internamente.</b> Trabajé con MKT, el equipo interno y una agencia en un proceso de 5 etapas. Decisión clave: testeamos naming y logotipo con clientes reales en 3 tiendas piloto — el logo final se diseñó y testeó directamente con clientes de Walmart y Bodega Aurrera antes de liberarse.</li>
+        <li><b>Arquitectura de marca escalable.</b> Propuse una estructura de sub-marcas (B2C: Telefonía, Internet en casa, Portátil / B2B: Negocios) con variantes por formato de tienda, para que la marca fuera reconocible sin perder flexibilidad comercial.</li>
+        <li><b>El módulo más usado, rediseñado desde el problema real.</b> Los usuarios no entendían cuánto internet les quedaba ni si podían compartirlo. Simplifiqué la jerarquía visual de "Mi Consumo de Datos" — de tablas de texto a un indicador circular — y validé con Maze y Hotjar antes de producción.</li>
+        <li><b>Capítulo 2025 — Chatbot.</b> Con la marca ya consolidada, el reto cambió de construir a optimizar: rediseñé el flujo conversacional para mejorar la resolución en el primer contacto.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <p>Marca y guidelines consolidados y en uso durante más de 3 años en todos los touchpoints de Bait. El chatbot rediseñado en 2025 mejoró la resolución en primer contacto, la satisfacción del cliente y redujo la tasa de abandono.</p>
+    </section>
+
+    <section>
+      <h2>Aprendizaje</h2>
+      <div class="learning-block">
+        <p>Diseñar marca y producto en el mismo proyecto me enseñó que la consistencia no es solo visual: es que la promesa de la marca y la fricción real del producto no se contradigan. Volver al proyecto años después, en un rol distinto, también me enseñó a optimizar sin romper lo que ya funcionaba.</p>
+      </div>
+    </section>
+
+    <div class="case-nav">
+      <button class="back-link" style="margin:0;" onclick="goHome()">← Índice</button>
+      <button class="next-link" onclick="openCase('brujaverde')">
+        <span class="k">Siguiente</span>
+        <span class="title serif">Bruja Verde →</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- ============ CASE: BRUJA VERDE ============ -->
+  <article class="case" id="case-brujaverde">
+    <button class="back-link" onclick="goHome()">← Índice</button>
+    <div class="case-eyebrow">03 — Brand Strategy</div>
+    <h1 class="serif">Bruja Verde</h1>
+    <p class="thesis serif">"Hay una magia antigua que solo se despierta cuando el agua toca la hoja." Construir una marca desde la estrategia, no desde el gusto personal.</p>
+
+    <div class="meta-grid">
+      <div><div class="k">Rol</div><div class="v">Fundadora · Estrategia y sistema de marca</div></div>
+      <div><div class="k">Negocio</div><div class="v">Barra de té, CDMX — activo</div></div>
+      <div><div class="k">Tracción</div><div class="v">+375 seguidores · 3,800 views</div></div>
+    </div>
+
+    <div class="case-hero-img empty"><img src="images/hero-brujaverde.jpg" alt="brujaverde" onerror="this.style.display='none'"></div>
+
+    <section>
+      <h2>Contexto</h2>
+      <p>Bruja Verde es mi propia barra de té en Santa María la Ribera, CDMX — la única en la ciudad que fusiona la cultura del té con la magia verde, diseño sensorial y rituales esotéricos. El reto no era solo "hacerla bonita": era construir una marca que sostuviera un modelo de negocio real en un mercado con competidores establecidos en zonas de mayor poder adquisitivo, con un propósito explícito de descentralización — llevar el ritual del té fuera de esos circuitos.</p>
+    </section>
+
+    <section>
+      <h2>Proceso y decisiones clave</h2>
+      <ul>
+        <li><b>Empecé por la auditoría, no por el logo.</b> Hice un cuestionario de auditoría de marca completo: propósito, visión, misión, valores, audiencia y un mapeo comparativo de públicos, para entender exactamente a quién le hablaba y a quién no.</li>
+        <li><b>Definí el diferenciador con un ejercicio de atributos, no por intuición.</b> Usé un spectrum de personalidad de marca para ubicar objetivamente a Bruja Verde: progresiva, accesible, natural — ni tan solemne que intimidara, ni tan ligera que perdiera el misticismo.</li>
+        <li><b>Analicé a la competencia antes de definir la propuesta de valor.</b> Mapeé 8 competidores directos y encontré el hueco: nadie fusionaba herbolaria, diseño sensorial y simbología esotérica con accesibilidad territorial.</li>
+        <li><b>Sistema de logo modular, no un logo único.</b> Diseñé 3 variantes — isotipo, logotipo completo y sello — para que la marca funcionara en las aplicaciones reales del negocio: menús, portavasos, stickers, sellos y redes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <p>Bruja Verde lleva año y medio en operación activa. Una campaña de publicidad en Instagram generó +375 seguidores nuevos y 3,800 views. La comunidad crece con cada taller presencial, y estoy en fase de negociar colaboraciones para talleres y servicio de bebidas con otros espacios.</p>
+    </section>
+
+    <section>
+      <h2>Aprendizaje</h2>
+      <div class="learning-block">
+        <p>Diseñar la marca de mi propio negocio me obligó a tratar la identidad visual como una hipótesis que se valida con auditoría y competencia, no como una preferencia estética. Un case study no necesita cifras de "éxito cerrado" para ser fuerte: mostrar tracción real y honesta dice más que una métrica inflada.</p>
+      </div>
+    </section>
+
+    <div class="case-nav">
+      <button class="back-link" style="margin:0;" onclick="goHome()">← Índice</button>
+      <button class="next-link" onclick="openCase('customerknowledge')">
+        <span class="k">Siguiente</span>
+        <span class="title serif">Customer Knowledge →</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- ============ CASE: CUSTOMER KNOWLEDGE ============ -->
+  <article class="case" id="case-customerknowledge">
+    <button class="back-link" onclick="goHome()">← Índice</button>
+    <div class="case-eyebrow">04 — Data Viz · Information Architecture</div>
+    <h1 class="serif">Customer Knowledge Platform</h1>
+    <p class="thesis serif">Convertir datos dispersos en decisiones — arquitectura de información al servicio del negocio.</p>
+
+    <div class="meta-grid">
+      <div><div class="k">Rol</div><div class="v">Visual Experience Manager</div></div>
+      <div><div class="k">Cliente</div><div class="v">Walmart México y Centroamérica</div></div>
+      <div><div class="k">Periodo</div><div class="v">2024–2025</div></div>
+    </div>
+
+    <div class="case-hero-img empty"><img src="images/hero-customerknowledge.jpg" alt="customerknowledge" onerror="this.style.display='none'"></div>
+
+    <section>
+      <h2>Contexto</h2>
+      <p>Los equipos de Walmart necesitaban tomar decisiones de producto y negocio basadas en comportamiento de clientes, pero esa información vivía dispersa en estudios, reportes e infografías sin un lugar central ni una estructura que la hiciera encontrable. Diseñé y desarrollé de cero la Plataforma de Customer Knowledge.</p>
+    </section>
+
+    <section>
+      <h2>Proceso y decisiones clave</h2>
+      <ul>
+        <li><b>Metodología de divergencia/convergencia.</b> Apliqué Card Sorting con los equipos usuarios para descubrir cómo ellos buscaban la información. El hallazgo: todos los caminos terminaban en un mismo pilar — el perfil del cliente — así que reestructuré la navegación completa alrededor de ese pilar.</li>
+        <li><b>Validación con Pruebas A/B</b> sobre materiales de comunicación y estructura antes de construir la interfaz final en Figma, maximizando claridad y conversión.</li>
+        <li><b>Arquitectura de información para reportes ejecutivos,</b> usando storytelling y visualización de datos complejos — la audiencia no es técnica, así que la jerarquía visual hace el trabajo de priorización por ellos.</li>
+        <li><b>Journeys de Compra Omnicanal</b> para identificar puntos de dolor y orquestar soluciones transversales.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <ul class="result-list">
+        <li>La plataforma democratizó información estratégica, agilizando la toma de decisiones a nivel compañía.</li>
+        <li>Las Pruebas A/B sobre materiales de comunicación maximizaron claridad y conversión.</li>
+        <li>El mapeo de Journeys de Compra Omnicanal identificó puntos de dolor que mejoraron el flujo de conversión.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Aprendizaje</h2>
+      <div class="learning-block">
+        <p>La arquitectura de la información es una decisión de negocio, no un ejercicio de UX interno. Validar la estructura con quienes la usan evitó que construyera "mi" lógica de organización en vez de la de ellos.</p>
+      </div>
+    </section>
+
+    <div class="case-nav">
+      <button class="back-link" style="margin:0;" onclick="goHome()">← Índice</button>
+      <button class="next-link" onclick="openCase('anubis')">
+        <span class="k">Siguiente</span>
+        <span class="title serif">Funeraria Anubis →</span>
+      </button>
+    </div>
+  </article>
+
+</main>
+
+<script>
+  function openCase(id){
+    document.getElementById('home').classList.add('hidden');
+    document.querySelectorAll('.case').forEach(el => el.classList.remove('active'));
+    document.getElementById('case-' + id).classList.add('active');
+    window.scrollTo({top:0, behavior:'instant'});
+    history.replaceState(null, '', '#' + id);
+  }
+  function goHome(){
+    document.querySelectorAll('.case').forEach(el => el.classList.remove('active'));
+    document.getElementById('home').classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'instant'});
+    history.replaceState(null, '', '#');
+  }
+  function scrollToMore(){
+    document.querySelectorAll('.case').forEach(el => el.classList.remove('active'));
+    document.getElementById('home').classList.remove('hidden');
+    document.getElementById('more').scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState(null, '', '#more');
+  }
+  function scrollToContact(){
+    document.querySelectorAll('.case').forEach(el => el.classList.remove('active'));
+    document.getElementById('home').classList.remove('hidden');
+    document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState(null, '', '#contact');
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash.replace('#','');
+    const valid = ['anubis','ecolink','bait','brujaverde','customerknowledge'];
+    if (valid.includes(hash)) {
+      openCase(hash);
+    } else if (hash === 'more') {
+      document.getElementById('more').scrollIntoView({behavior:'instant', block:'start'});
+    } else if (hash === 'contact') {
+      document.getElementById('contact').scrollIntoView({behavior:'instant', block:'start'});
+    }
+
+    // Piezas puntuales: cerradas por defecto y acordeón exclusivo (solo una abierta a la vez)
+    const pieceItems = document.querySelectorAll('.piece-item');
+    pieceItems.forEach(item => { item.open = false; });
+    pieceItems.forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          pieceItems.forEach(other => {
+            if (other !== item) other.open = false;
+          });
+        }
+      });
+    });
+
+    // Más proyectos (Blissify, ÚneteWM, Mi Vale, WM Ecosystem): mismo comportamiento exclusivo
+    const moreItems = document.querySelectorAll('.more-item:not(.piece-item)');
+    moreItems.forEach(item => { item.open = false; });
+    moreItems.forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          moreItems.forEach(other => {
+            if (other !== item) other.open = false;
+          });
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
